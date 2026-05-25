@@ -1,0 +1,176 @@
+/* style.css */
+
+body {
+  background-color: #FAF9F6;
+  color: #2D2D2D;
+}
+
+blockquote {
+  color: #555;
+  background: #fffafa;
+}
+
+h2:after {
+  border-bottom: none;
+}
+
+h3, h4, p {
+  margin: 0;
+}
+
+img {
+  border-radius: 8px;        /* Softens the corners of your images */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);           /* Subtle lift */
+}
+
+.special {
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+.dotborder {
+  border-bottom: 1px dotted black;
+}
+
+/* ==========================================================================
+   GENERIC REUSABLE CALLOUT SYSTEM (Base Layout + Hover Physics)
+   ========================================================================== */
+.callout {
+  border: 1px solid transparent;
+  border-left-width: 4px;
+  border-radius: 6px;
+  padding: 24px;
+  margin: 20px 0;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Unified Hover Physics State for All Component Types */
+.callout:hover {
+  transform: translateY(-1px);
+}
+
+.callout .callout-title {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.9em;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+}
+
+/* Base emoji insertion configuration using a pseudo-element wrapper */
+.callout .callout-title::before {
+  margin-right: 8px;
+  font-style: normal;
+}
+
+.callout p {
+  margin: 0 0 12px 0;
+  line-height: 1.6;
+  color: inherit; /* Safely inherits specific modifier colors */
+}
+
+.callout p:last-of-type {
+  margin-bottom: 0;
+}
+
+/* --- VARIANT 1: Warning / Concept State (Amber Palette) --- */
+.callout--warning {
+  background-color: #FFFBEB;
+  border-color: #FDE68A;
+  border-left-color: #D97706;
+  color: #92400E;
+}
+.callout--warning:hover {
+  background-color: #FEF3C7;
+  border-color: #FCD34D;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.04);
+}
+.callout--warning .callout-title {
+  color: #78350F;
+}
+/* Injecting Warning Emoji via CSS */
+.callout--warning .callout-title::before {
+  content: "⚠️";
+}
+
+/* --- VARIANT 2: Info / Key Insight State (Sky Blue Palette) --- */
+.callout--info {
+  background-color: #F0F7FF; /* Slightly richer ice-blue so it pops off the ivory canvas */
+  border-color: #E0F2FE;
+  border-left-color: #0EA5E9;
+  color: #0369A1;            /* Deep blue text for excellent contrast */
+}
+.callout--info:hover {
+  background-color: #E0F2FE; /* Smooth transition into a distinct sky blue on hover */
+  border-color: #BAE6FD;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.06);
+}
+.callout--info .callout-title {
+  color: #0369A1;
+}
+/* Injecting Info Emoji via CSS */
+.callout--info .callout-title::before {
+  content: "ℹ️";
+}
+
+/* --- VARIANT 3: Error / Critical Alert State (Soft Crimson Palette) --- */
+.callout--error {
+  background-color: #FEF2F2;
+  border-color: #FCA5A5;
+  border-left-color: #DC2626;
+  color: #7F1D1D;
+}
+.callout--error:hover {
+  background-color: #FEE2E2;
+  border-color: #FECACA;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.04);
+}
+.callout--error .callout-title {
+  color: #991B1B;
+}
+/* Injecting Error Emoji via CSS */
+.callout--error .callout-title::before {
+  content: "🚫";
+}
+
+/* --- VARIANT 4: Success / Tip State (Emerald Green Palette) --- */
+.callout--success {
+  background-color: #F0FDF4;
+  border-color: #BBF7D0;
+  border-left-color: #16A34A;
+  color: #166534;
+}
+.callout--success:hover {
+  background-color: #DCFCE7;
+  border-color: #86EFAC;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.04);
+}
+.callout--success .callout-title {
+  color: #14532D;
+}
+/* Injecting Success Emoji via CSS */
+.callout--success .callout-title::before {
+  content: "💡";
+}
+
+/* --- VARIANT 5: General Note State (Neutral Deep Gray/Slate Palette) --- */
+.callout--note {
+  background-color: #F3F4F6;
+  border-color: #E5E7EB;
+  border-left-color: #4B5563;
+  color: #374151;
+}
+.callout--note:hover {
+  background-color: #E5E7EB;
+  border-color: #D1D5DB;
+  box-shadow: 0 4px 12px rgba(75, 85, 99, 0.04);
+}
+.callout--note .callout-title {
+  color: #1F2937;
+}
+/* Injecting Note Emoji via CSS */
+.callout--note .callout-title::before {
+  content: "📌";
+}
